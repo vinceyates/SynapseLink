@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SynapseLink — Collective Intelligence in Real Time</title>
+  <meta name="description" content="A real-time global problem-solving network: post challenges, match collaborators, and track impact." />
+  <link rel="canonical" href="https://your-domain.com/" />
+  <meta name="theme-color" content="#0f172a" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="SynapseLink — Collective Intelligence in Real Time" />
+  <meta property="og:description" content="A real-time global problem-solving network: post challenges, match collaborators, and track impact." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://your-domain.com/" />
+  <meta property="og:image" content="https://your-domain.com/og-image.png" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SynapseLink — Collective Intelligence in Real Time" />
+  <meta name="twitter:description" content="A real-time global problem-solving network: post challenges, match collaborators, and track impact." />
+  <meta name="twitter:image" content="https://your-domain.com/og-image.png" />
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/favicon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SynapseLink">
+  <!-- Styles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SynapseLink",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "description": "A real-time global problem-solving network: post challenges, match collaborators, and track impact.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "url": "https://your-domain.com/"
+}
+  </script>
+  <script type="application/ld+json">
+  {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "SynapseLink",
+  "url": "https://your-domain.com/",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://your-domain.com/?q={query}",
+    "query-input": "required name=query"
+  }
+}
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container row between">
+    <div class="branding">
+      <span class="logo">🌐</span>
+      <strong>SynapseLink</strong>
+    </div>
+    <nav class="nav">
+      <a href="#post">Post</a>
+      <a href="#discover">Discover</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Collective Intelligence, On Demand</h1>
+    <p class="lead">A real-time global problem-solving network: post challenges, match collaborators, and track impact.</p>
+    <div class="cta-row">
+      <a href="#post" class="btn primary">Post a Challenge</a>
+      <button id="installBtn" class="btn">Install App</button>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span id="kpiChallenges">0</span><small>Challenges</small></div>
+      <div class="kpi"><span id="kpiContributors">0</span><small>Contributors</small></div>
+      <div class="kpi"><span id="kpiMatches">0</span><small>AI Matches</small></div>
+    </div>
+  </section>
+
+  <section id="post" class="card">
+    <h2>Post a Global Challenge</h2>
+    <form id="challengeForm" class="stack">
+      <label>Title <input id="title" required maxlength="120" placeholder="e.g., Clean water for Ward 9"/></label>
+      <label>Describe the problem <textarea id="description" required rows="5" placeholder="What’s happening, who’s affected, and the desired outcome?"></textarea></label>
+      <div class="row">
+        <label class="grow">Category
+          <select id="category">
+            <option>Health</option>
+            <option>Climate</option>
+            <option>Infrastructure</option>
+            <option>Education</option>
+            <option>Crisis Response</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Location <input id="location" placeholder="City, Country"/></label>
+      </div>
+      <div class="row">
+        <label class="grow">Needed By <input type="date" id="deadline" /></label>
+        <label>Contact Email <input id="email" type="email" placeholder="you@example.com" /></label>
+      </div>
+      <button class="btn primary" type="submit">Publish Challenge</button>
+      <p class="hint">No sign-up needed. Data is stored locally in your browser for privacy. You can export JSON to share or back up.</p>
+    </form>
+  </section>
+
+  <section id="discover" class="card">
+    <div class="row between center">
+      <h2>Discover & Contribute</h2>
+      <input id="search" placeholder="Search challenges…" />
+    </div>
+    <div id="challengeList" class="grid"></div>
+  </section>
+
+  <section id="about" class="card">
+    <h2>About SynapseLink</h2>
+    <p>SynapseLink routes global problems into solvable micro‑tasks and pairs them with people who can help. This open prototype runs fully in your browser—no server required.</p>
+    <ul>
+      <li><strong>Privacy-first:</strong> Your data stays on your device unless you export/share it.</li>
+      <li><strong>AI Matching:</strong> On-device heuristics suggest experts/suppliers to contact.</li>
+      <li><strong>Offline-ready:</strong> Installs as a PWA and works offline after first load.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h3>Export / Import</h3>
+    <div class="row">
+      <button id="exportBtn" class="btn">Export JSON</button>
+      <input type="file" id="importFile" accept="application/json" />
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container row between">
+    <small>© 2025 SynapseLink</small>
+    <div class="row gap">
+      <a href="#" id="privacyLink">Privacy</a>
+      <a href="#" id="termsLink">Terms</a>
+      <a href="mailto:hello@example.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="/app.js" defer></script>
+<script>
+if ('serviceWorker' in navigator) {{ window.addEventListener('load', () => navigator.serviceWorker.register('/service-worker.js')); }}
+</script>
+</body>
+</html>

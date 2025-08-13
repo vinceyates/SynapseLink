@@ -1,0 +1,6 @@
+# Update the Host to your domain after deployment
+User-agent: *
+Allow: /
+
+Sitemap: https://your-domain.com/sitemap.xml
+Host: https://your-domain.com
